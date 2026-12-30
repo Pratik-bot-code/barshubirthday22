@@ -1,0 +1,398 @@
+/* Custom styles for our Anime Theme */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F0F8FF; /* Alice Blue - a very light sky blue */
+    color: #2c3e50; /* Dark Navy/Slate */
+}
+.home-lavender {
+    background-color: #f3e8ff;
+    background-image: url("Lavender%20Birthday%20Wishes%20for%20Barsha.png");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+@media (max-width: 640px) {
+    .home-lavender {
+        background-size: contain;
+        background-position: center top;
+    }
+}
+.font-anime {
+    font-family: 'Mochiy Pop One', sans-serif;
+}
+.text-sakura {
+    color: #FFB7C5; /* Cherry Blossom Pink */
+}
+.bg-navy {
+    background-color: #2c3e50;
+}
+/* Style for the falling petals canvas */
+#sakura-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none; /* Allows clicks to go through the canvas */
+}
+/* For hiding the scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.main-navbar {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    z-index: 50;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    padding: 0.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(44, 62, 80, 0.78);
+    box-shadow: 0 8px 24px rgba(44, 62, 80, 0.18);
+    backdrop-filter: blur(12px);
+}
+
+.main-navbar a {
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.main-navbar a:hover,
+.main-navbar a:focus-visible {
+    background: #FFB7C5;
+    color: #2c3e50;
+    outline: none;
+}
+
+@media (max-width: 480px) {
+    .main-navbar {
+        width: calc(100% - 1.5rem);
+        justify-content: space-between;
+    }
+
+    .main-navbar a {
+        flex: 1;
+        padding-inline: 0.35rem;
+        text-align: center;
+        font-size: 0.75rem;
+    }
+}
+
+.wish-page-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.wish-page-link {
+    display: block;
+    min-height: 19rem;
+    border-radius: 1.25rem;
+    background: white;
+    box-shadow: 0 14px 40px rgba(44, 62, 80, 0.12);
+    padding: 2.5rem 1.5rem;
+    color: #2c3e50;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.wish-page-link:hover,
+.wish-page-link:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(44, 62, 80, 0.18);
+    outline: 3px solid #FFB7C5;
+    outline-offset: 3px;
+}
+
+.wish-page-link h3 {
+    margin: 0.75rem 0;
+    color: #FF91A4;
+    font-size: 1.75rem;
+}
+
+.wish-page-action {
+    display: inline-block;
+    margin-top: 1rem;
+    border-radius: 999px;
+    background: #2c3e50;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wish-standalone {
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.wish-page-shell {
+    width: min(100%, 44rem);
+    margin: 2rem auto;
+}
+
+.wish-back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    background: rgba(44, 62, 80, 0.9);
+    color: white;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wish-back-link:hover,
+.wish-back-link:focus-visible {
+    background: #FFB7C5;
+    color: #2c3e50;
+    outline: none;
+}
+
+.wish-card,
+.firecracker-card,
+.cake-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 19rem;
+    border-radius: 1.25rem;
+    background: white;
+    box-shadow: 0 14px 40px rgba(44, 62, 80, 0.12);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+.wish-icon {
+    display: block;
+    font-size: 3.25rem;
+}
+
+.wish-card h3,
+.firecracker-card h3,
+.wish-card h1,
+.firecracker-card h1 {
+    margin: 0.75rem 0;
+    color: #FF91A4;
+    font-size: 1.75rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.wish-card input {
+    width: min(100%, 28rem);
+    border: 2px solid #F0C8D0;
+    border-radius: 0.75rem;
+    padding: 0.8rem 1rem;
+    margin: 1rem auto;
+    display: block;
+}
+
+.wish-card button,
+.firecracker-card button,
+.cake-card button {
+    border: 0;
+    border-radius: 999px;
+    background: #2c3e50;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wish-confirmation {
+    min-height: 1.5rem;
+    margin-top: 1rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .wish-page-links {
+        grid-template-columns: 1fr;
+    }
+
+    .wish-standalone {
+        padding: 1rem;
+    }
+}
+
+.firecracker-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.spark {
+    position: absolute;
+    left: 50%;
+    bottom: 32%;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--spark-color);
+    animation: firecracker-spark 900ms ease-out forwards;
+}
+
+@keyframes firecracker-spark {
+    to {
+        transform: translate(var(--spark-x), var(--spark-y)) scale(0);
+        opacity: 0;
+    }
+}
+
+.cake-card {
+    max-width: 44rem;
+    margin: 0 auto;
+}
+
+.birthday-cake {
+    position: relative;
+    width: 18rem;
+    height: 13rem;
+    max-width: 85%;
+    margin: 0 auto 1.25rem;
+}
+
+.cake-top,
+.cake-middle,
+.cake-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0.45rem;
+}
+
+.cake-top {
+    bottom: 7.25rem;
+    width: 13.5rem;
+    height: 2.25rem;
+    background: #FFF1F4;
+}
+
+.cake-middle {
+    bottom: 4.75rem;
+    width: 15rem;
+    height: 2.5rem;
+    background: #FFB7C5;
+}
+
+.cake-bottom {
+    bottom: 2.25rem;
+    width: 16.5rem;
+    height: 2.5rem;
+    background: #F58BA1;
+}
+
+.candle {
+    position: absolute;
+    left: 50%;
+    bottom: 9.45rem;
+    width: 0.5rem;
+    height: 2.5rem;
+    transform: translateX(-50%);
+    border-radius: 0.25rem 0.25rem 0 0;
+    background: repeating-linear-gradient(135deg, white 0 0.35rem, #87CEEB 0.35rem 0.7rem);
+}
+
+.candle span {
+    position: absolute;
+    left: 50%;
+    top: -1.25rem;
+    width: 0.85rem;
+    height: 1.25rem;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 50% 0;
+    background: #FFD166;
+    box-shadow: 0 0 1rem #FFD166;
+    animation: candle-flicker 700ms infinite alternate;
+}
+
+@keyframes candle-flicker {
+    to {
+        transform: translateX(-50%) rotate(8deg) scale(0.9);
+    }
+}
+
+.cake-slice {
+    position: absolute;
+    right: 1.15rem;
+    bottom: 2.25rem;
+    width: 0;
+    height: 7.5rem;
+    border-radius: 0.5rem;
+    background: #FFF1F4;
+    transition: width 400ms ease, transform 400ms ease;
+}
+
+.birthday-cake.cutted .candle span {
+    display: none;
+}
+
+.birthday-cake.cutted .cake-slice {
+    width: 4rem;
+    transform: translateX(2.5rem);
+}
+
+/* Custom styles for our Anime Theme */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F0F8FF; /* Alice Blue - a very light sky blue */
+    color: #2c3e50; /* Dark Navy/Slate */
+}
+.font-anime {
+    font-family: 'Mochiy Pop One', sans-serif;
+}
+.text-sakura {
+    color: #FFB7C5; /* Cherry Blossom Pink */
+}
+.bg-navy {
+    background-color: #2c3e50;
+}
+/* Style for the falling petals canvas */
+#sakura-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none; /* Allows clicks to go through the canvas */
+}
+/* For hiding the scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}

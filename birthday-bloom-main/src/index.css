@@ -1,0 +1,454 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 335 45% 12%;
+    --foreground: 45 100% 96%;
+    --card: 335 30% 16%;
+    --card-foreground: 45 100% 96%;
+    --popover: 335 30% 16%;
+    --popover-foreground: 45 100% 96%;
+    --primary: 335 85% 60%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 270 60% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 335 25% 22%;
+    --muted-foreground: 335 15% 75%;
+    --accent: 45 100% 60%;
+    --accent-foreground: 335 50% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 335 30% 28%;
+    --input: 335 30% 28%;
+    --ring: 335 85% 60%;
+    --radius: 0.75rem;
+    --birthday-pink: 330 85% 60%;
+    --birthday-purple: 270 60% 55%;
+    --birthday-gold: 45 100% 60%;
+    --birthday-sky: 200 80% 60%;
+    --birthday-coral: 15 85% 65%;
+    --birthday-mint: 160 60% 55%;
+  }
+
+  /* Indic typography protection: preserve shirorekha & conjunct continuity */
+  html[lang="bn"] *,
+  html[lang="hi"] * {
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body, 'Quicksand'), sans-serif;
+    overflow-x: hidden;
+    transition: background 1.5s ease-in-out;
+    position: relative;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 0);
+    background-size: 24px 24px;
+    opacity: 0.03;
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.4) 100%);
+  }
+
+  body:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  dialog :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+
+  body:has(> dialog:modal) #root * {
+    animation-play-state: paused !important;
+  }
+}
+
+/* ── Core birthday animations ── */
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes balloon-rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-120vh) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+.animate-balloon-rise {
+  animation: balloon-rise 15s linear infinite;
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes screen-shake {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  10% {
+    transform: translate(-4px, -2px) rotate(-0.5deg);
+  }
+
+  20% {
+    transform: translate(4px, 2px) rotate(0.5deg);
+  }
+
+  30% {
+    transform: translate(-3px, 3px) rotate(-0.3deg);
+  }
+
+  40% {
+    transform: translate(3px, -3px) rotate(0.3deg);
+  }
+}
+
+.animate-screen-shake {
+  animation: screen-shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes ring-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+    border-width: 4px;
+  }
+
+  100% {
+    transform: scale(3);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.animate-ring-expand {
+  animation: ring-expand 1.2s ease-out forwards;
+}
+
+.animate-glow-pulse {
+  text-shadow: 0 0 24px hsl(330 85% 60% / 0.6), 0 0 56px hsl(330 85% 60% / 0.35);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 400% 400%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.font-display {
+  font-family: var(--font-display, 'Playfair Display'), serif;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(18px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes heart-draw {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes heart-glow-expand {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 0.35;
+  }
+}
+
+.animate-heart-glow-expand {
+  animation: heart-glow-expand 2.2s ease-in-out infinite;
+}
+
+@keyframes heart-burst-particle {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  60% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes love-text-reveal {
+  0% {
+    transform: translateY(16px) scale(0.92);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-love-text-reveal {
+  animation: love-text-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+@keyframes kinetic-zoom {
+  0% {
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes kinetic-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heart-fill {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0.9;
+  }
+}
+
+.animate-heart-fill {
+  animation: heart-fill 1.5s ease-in 0.5s both;
+}
+
+@keyframes flash {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.animate-flash {
+  animation: flash 0.4s ease-out forwards;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes kinetic-stagger-up {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes kinetic-float {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes kinetic-float-idle {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+@keyframes kinetic-wave {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes kinetic-burst {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 5s ease-in-out infinite;
+}
+
+/* ── Custom Typography & Emotional Highlighting ── */
+.font-script {
+  font-family: 'Dancing Script', 'Caveat', cursive !important;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', 'Dancing Script', cursive !important;
+}
+
+.font-royal {
+  font-family: 'Cinzel', 'Playfair Display', serif !important;
+}
+
+.font-modern {
+  font-family: 'Outfit', 'Inter', sans-serif !important;
+}
+
+.text-glow-rose {
+  text-shadow: 0 0 20px rgba(255, 42, 109, 0.7), 0 0 45px rgba(255, 42, 109, 0.35);
+}
+
+.text-gradient-romantic {
+  background: linear-gradient(135deg, #ffe4ec 0%, #ff6584 50%, #ff8da1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  * {
+    border-width: 2px !important;
+  }
+
+  button {
+    text-decoration: underline;
+  }
+}
