@@ -25,17 +25,51 @@ function firePastelConfetti() {
   }, 160);
 }
 
+function fireContinuousGlitter() {
+  const colors = ['#ffd8e6', '#ebe2ff', '#d7f5e6', '#ffe9c7', '#ff7fa8', '#ffffff'];
+  const x = 0.06 + Math.random() * 0.88;
+
+  confetti({
+    particleCount: 7,
+    angle: 90,
+    spread: 55,
+    startVelocity: 7,
+    gravity: 0.62,
+    drift: (Math.random() - 0.5) * 1.4,
+    ticks: 520,
+    decay: 0.985,
+    scalar: 0.72 + Math.random() * 0.42,
+    origin: { x, y: -0.08 },
+    colors,
+  });
+}
+
 export default function App() {
   const [candlesLit, setCandlesLit] = useState(true);
   const [sliceOut, setSliceOut] = useState(false);
   const [showSlicePopup, setShowSlicePopup] = useState(false);
   const popupTimerRef = useRef(null);
   const blowAudioRef = useRef(null);
+  const glitterTimerRef = useRef(null);
+
+  const stopContinuousGlitter = useCallback(() => {
+    if (glitterTimerRef.current) {
+      clearInterval(glitterTimerRef.current);
+      glitterTimerRef.current = null;
+    }
+  }, []);
+
+  const startContinuousGlitter = useCallback(() => {
+    stopContinuousGlitter();
+    fireContinuousGlitter();
+    glitterTimerRef.current = setInterval(fireContinuousGlitter, 120);
+  }, [stopContinuousGlitter]);
 
   const blowOutCandles = useCallback(() => {
     setCandlesLit((lit) => {
       if (!lit) return false;
       firePastelConfetti();
+      startContinuousGlitter();
       if (!blowAudioRef.current) {
         blowAudioRef.current = new Audio('./music/happy-birthday.wav');
       }
@@ -43,7 +77,7 @@ export default function App() {
       blowAudioRef.current.play().catch(() => {});
       return false;
     });
-  }, []);
+  }, [startContinuousGlitter]);
 
   const { isListening, micLevel, error, startListening, stopListening } = useMicBlow({
     onBlow: blowOutCandles,
@@ -60,6 +94,7 @@ export default function App() {
 
   const handleRelight = () => {
     clearTimeout(popupTimerRef.current);
+    stopContinuousGlitter();
     if (blowAudioRef.current) {
       blowAudioRef.current.pause();
       blowAudioRef.current.currentTime = 0;
@@ -72,11 +107,12 @@ export default function App() {
   useEffect(() => {
     return () => {
       clearTimeout(popupTimerRef.current);
+      stopContinuousGlitter();
       if (blowAudioRef.current) {
         blowAudioRef.current.pause();
       }
     };
-  }, []);
+  }, [stopContinuousGlitter]);
 
   return (
     <div className="pixel-shell">
