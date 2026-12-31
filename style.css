@@ -1,10 +1,31 @@
 /* Custom styles for our Anime Theme */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    margin: 0;
     font-family: 'Poppins', sans-serif;
     background-color: #F0F8FF; /* Alice Blue - a very light sky blue */
     color: #2c3e50; /* Dark Navy/Slate */
+    overflow-x: hidden;
 }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
 .home-lavender {
+    height: 100vh;
+    height: 100svh;
+    min-height: 32rem;
     background-color: #f3e8ff;
     background-image: url("Lavender%20Birthday%20Wishes%20for%20Barsha.png");
     background-position: center top;
@@ -13,7 +34,8 @@ body {
 }
 @media (max-width: 640px) {
     .home-lavender {
-        background-size: contain;
+        min-height: 30rem;
+        background-size: cover;
         background-position: center top;
     }
 }
@@ -84,14 +106,44 @@ body {
 @media (max-width: 480px) {
     .main-navbar {
         width: calc(100% - 1.5rem);
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.2rem;
+        padding: 0.35rem;
     }
 
     .main-navbar a {
-        flex: 1;
-        padding-inline: 0.35rem;
+        min-width: 0;
+        padding: 0.45rem 0.25rem;
         text-align: center;
         font-size: 0.75rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 640px) {
+    .main-navbar {
+        width: calc(100% - 1.5rem);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.2rem;
+        padding: 0.35rem;
+    }
+
+    .main-navbar a {
+        min-width: 0;
+        padding: 0.45rem 0.25rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .main-navbar {
+        width: calc(100% - 1rem);
+        max-width: calc(100% - 1rem);
+    }
+
+    .main-navbar a {
+        font-size: 0.68rem;
     }
 }
 
@@ -243,6 +295,26 @@ body {
 
     .wish-standalone {
         padding: 1rem;
+    }
+
+    .wish-page-link {
+        min-height: auto;
+        padding: 2rem 1.25rem;
+    }
+
+    .wish-card,
+    .firecracker-card,
+    .cake-card {
+        padding: 2rem 1.25rem;
+    }
+
+    .wish-card input {
+        font-size: 1rem;
+    }
+
+    .birthday-cake {
+        transform: scale(0.9);
+        transform-origin: center bottom;
     }
 }
 
