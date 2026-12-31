@@ -1,19 +1,108 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fff8dc" />
-    <title>Blow My Candles</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8d9ef">
+  <title>Blow My Candles — Barsha's Birthday 🎂</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="magic-bg" id="magicBg"></div>
+  <div class="float-layer" id="floatLayer"></div>
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <div class="heart-layer" id="heartLayer"></div>
+  <main class="page">
+    <header class="top-title">
+      <h1>Blow My Candles! 🐼🎂</h1>
+      <p>A magical birthday surprise made with love for Barsha 💗</p>
+    </header>
+    <div class="experience">
+      <section class="cake-card" aria-label="Birthday cake">
+        <div class="cake-stage">
+          <div class="cake-shadow"></div>
+          <div class="cake">
+            <div class="cake-tier bottom-tier"></div>
+            <div class="cake-tier top-tier"></div>
+            <div class="icing bottom"></div>
+            <div class="icing top"></div>
+            <div class="cake-sprinkles"></div>
+          </div>
+          <div class="candles" id="candles">
+            <div class="candle-wrap" data-candle="0" style="--c:#ff91bc"><div class="candle"></div><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle-wrap" data-candle="1" style="--c:#bda4ff"><div class="candle"></div><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle-wrap" data-candle="2" style="--c:#91e1c7"><div class="candle"></div><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle-wrap" data-candle="3" style="--c:#ffd978"><div class="candle"></div><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle-wrap" data-candle="4" style="--c:#ff9fca"><div class="candle"></div><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+          </div>
+        </div>
+        <p class="cake-hint">Click a candle, use Manual Blow, or start the microphone and gently blow toward it.</p>
+      </section>
+      <section class="panda-card" aria-label="Birthday panda">
+        <div class="panda-wrap">
+          <svg class="panda-svg" viewBox="0 0 300 300" role="img" aria-label="Cute birthday panda">
+            <defs>
+              <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3eef4"/></linearGradient>
+              <radialGradient id="pink"><stop stop-color="#ffb7d4"/><stop offset="1" stop-color="#ef72aa"/></radialGradient>
+            </defs>
+            <g class="paw">
+              <ellipse cx="73" cy="205" rx="32" ry="42" fill="#342b35" transform="rotate(24 73 205)"/>
+              <ellipse cx="61" cy="199" rx="17" ry="23" fill="#ffb1ce" transform="rotate(24 61 199)"/>
+            </g>
+            <ellipse cx="150" cy="188" rx="91" ry="75" fill="url(#fur)" stroke="#e4d9e5" stroke-width="3"/>
+            <ellipse cx="150" cy="176" rx="49" ry="55" fill="#342b35"/>
+            <circle cx="87" cy="78" r="39" fill="#342b35"/><circle cx="213" cy="78" r="39" fill="#342b35"/>
+            <circle cx="87" cy="78" r="18" fill="#ffb1ce"/><circle cx="213" cy="78" r="18" fill="#ffb1ce"/>
+            <circle cx="150" cy="119" r="91" fill="url(#fur)" stroke="#e4d9e5" stroke-width="3"/>
+            <ellipse cx="112" cy="111" rx="30" ry="39" fill="#342b35" transform="rotate(18 112 111)"/>
+            <ellipse cx="188" cy="111" rx="30" ry="39" fill="#342b35" transform="rotate(-18 188 111)"/>
+            <ellipse class="eye" cx="112" cy="113" rx="9" ry="12" fill="#fff"/><ellipse class="eye" cx="188" cy="113" rx="9" ry="12" fill="#fff"/>
+            <circle cx="114" cy="116" r="4" fill="#342b35"/><circle cx="186" cy="116" r="4" fill="#342b35"/>
+            <ellipse cx="150" cy="147" rx="17" ry="12" fill="#342b35"/>
+            <path d="M150 158 Q150 172 137 166 M150 158 Q150 172 163 166" fill="none" stroke="#342b35" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="91" cy="151" rx="18" ry="10" fill="#ffabc9" opacity=".65"/><ellipse cx="209" cy="151" rx="18" ry="10" fill="#ffabc9" opacity=".65"/>
+            <path d="M66 44 Q82 18 104 39" fill="none" stroke="#ff7ab0" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="69" cy="40" r="14" fill="url(#pink)"/><circle cx="96" cy="34" r="14" fill="url(#pink)"/>
+            <path d="M83 45 Q94 23 106 45 Q94 56 83 45" fill="#ff7ab0"/>
+            <g class="paw">
+              <ellipse cx="227" cy="205" rx="32" ry="42" fill="#342b35" transform="rotate(-24 227 205)"/>
+              <ellipse cx="239" cy="199" rx="17" ry="23" fill="#ffb1ce" transform="rotate(-24 239 199)"/>
+            </g>
+          </svg>
+        </div>
+        <h2>Happy Birthday, Barsha! 🐼</h2>
+        <p>I'm your tiny birthday panda. Blow gently and make every candle disappear!</p>
+        <div class="speech" id="pandaSpeech">Ready when you are! Make a wish, Barsha 💗</div>
+      </section>
+    </div>
+    <section class="control-card" aria-label="Birthday controls">
+      <div class="control-grid">
+        <button class="control-btn" id="startMic">🎤 Start Microphone</button>
+        <button class="control-btn secondary" id="manualBlow">💨 Manual Blow</button>
+        <button class="control-btn restart" id="restart">🔄 Restart Birthday</button>
+      </div>
+      <div class="mic-panel">
+        <div class="mic-head"><span>Live microphone activity</span><span id="micPercent">0%</span></div>
+        <div class="mic-track"><div class="mic-fill" id="micFill"></div></div>
+        <div class="sensitivity-row">
+          <label for="sensitivity"><strong>Sensitivity:</strong> <span id="sensitivityValue">Balanced</span></label>
+          <input id="sensitivity" type="range" min="1" max="5" step="1" value="3">
+        </div>
+      </div>
+      <div class="status" id="status" aria-live="polite">Microphone access works on localhost or HTTPS. If unavailable, use Manual Blow.</div>
+      <p class="secure-note">For real blowing detection, allow microphone access when your browser asks. Speaking alone should not extinguish candles.</p>
+    </section>
+  </main>
+  <div class="celebration" id="celebration" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
+    <div class="celebration-card">
+      <div class="big">🐼🎂💗</div>
+      <h2 id="celebrateTitle">YAYYYY! YOU DID IT, BARSHA! 🐼🎂</h2>
+      <p>May every wish in your heart come true.</p>
+      <p><strong>HAPPY BIRTHDAY, BARSHA! 💗</strong></p>
+      <p>With love, Pratik ❤️</p>
+      <button class="celebration-close" id="closeCelebration">Keep Celebrating ✨</button>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
 </html>
